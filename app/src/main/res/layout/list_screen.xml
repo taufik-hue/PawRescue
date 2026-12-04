@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="18dp">
+    <EditText android:id="@+id/search" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Field" android:inputType="text" android:hint="@string/search" android:drawableStart="@drawable/ic_search" android:drawablePadding="10dp"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/requests" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/PawOutline" android:visibility="gone" android:text="@string/requests_title"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <Spinner android:id="@+id/status_filter" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" style="@style/Field"/>
+        <Spinner android:id="@+id/type_filter" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" style="@style/Field"/>
+    </LinearLayout>
+    <com.google.android.material.button.MaterialButton android:id="@+id/map" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/PawOutline" android:text="@string/map" app:icon="@drawable/ic_pin"/>
+    <ProgressBar android:id="@+id/progress" android:layout_width="32dp" android:layout_height="32dp" android:visibility="gone" android:layout_gravity="center_horizontal"/>
+    <TextView android:id="@+id/state" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body" android:accessibilityLiveRegion="polite" android:padding="6dp"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/items" android:layout_width="match_parent" android:layout_height="0dp" android:clipToPadding="false" android:layout_weight="1"/>
+</LinearLayout>

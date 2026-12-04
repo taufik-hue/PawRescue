@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="10dp">
+    <HorizontalScrollView android:id="@+id/filters_scroll" android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+    <com.google.android.material.chip.ChipGroup android:id="@+id/filters" android:layout_width="wrap_content" android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true"/>
+</HorizontalScrollView>
+    <com.google.android.material.button.MaterialButton android:id="@+id/locate" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/PawOutline" android:text="@string/locate"/>
+    <androidx.fragment.app.FragmentContainerView android:id="@+id/map_host" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <TextView android:id="@+id/selected" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body"/>
+    <FrameLayout android:id="@+id/card_host" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <ProgressBar android:id="@+id/progress" android:layout_width="32dp" android:layout_height="32dp" android:visibility="gone" android:layout_gravity="center_horizontal"/>
+    <TextView android:id="@+id/state" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body" android:accessibilityLiveRegion="polite" android:padding="6dp"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/confirm_point" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/confirm_point"/>
+</LinearLayout>

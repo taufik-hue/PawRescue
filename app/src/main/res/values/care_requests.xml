@@ -1,0 +1,15 @@
+<resources>
+    <string name="proof_label">Foto penanganan</string>
+    <string name="pick_proof">Pilih foto bukti penanganan</string>
+    <string name="proof_required">Pilih foto penanganan sebelum menyelesaikan laporan.</string>
+    <string name="requests_title">Pengajuan Adopsi</string>
+    <string name="my_requests">Pengajuan Adopsi Saya</string>
+    <string name="empty_requests">Belum ada pengajuan adopsi.</string>
+    <string name="approve_pet">Setujui pengajuan</string>
+    <string name="reject_pet">Tolak pengajuan</string>
+    <string name="approve_prompt">Setujui permohonan ini? Hewan akan keluar dari katalog. Hubungi pemohon untuk mengatur penyerahan.</string>
+    <string name="reject_prompt">Tolak permohonan ini?</string>
+    <string name="accepted_next">Pengajuan disetujui. Admin dapat menghubungi pemohon untuk mengatur penyerahan.</string>
+    <string name="pending_next">Menunggu pemeriksaan admin.</string>
+    <string name="request_card">%1$s · %2$s\nPemohon: %3$s\nTelepon: %4$s\nAlasan: %5$s</string>
+</resources>

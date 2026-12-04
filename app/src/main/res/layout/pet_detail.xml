@@ -1,0 +1,19 @@
+<?xml version="1.0" ?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp" android:background="@drawable/card" android:layout_marginBottom="12dp">
+            <ImageView android:id="@+id/photo" android:layout_width="match_parent" android:layout_height="220dp" android:importantForAccessibility="no" android:src="@drawable/ic_paw" android:background="@drawable/adopt_photo" android:clipToOutline="true" android:scaleType="fitCenter"/>
+            <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Title" android:layout_marginTop="14dp"/>
+            <TextView android:id="@+id/facts" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body" android:textColor="@color/brown"/>
+            <TextView android:id="@+id/description" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body" android:layout_marginTop="8dp" android:textColor="@color/ink"/>
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/requests" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/AdoptPrimary" android:text="@string/requests_title" android:visibility="gone" app:icon="@drawable/ic_list" app:iconGravity="textStart"/>
+        <TextView android:id="@+id/apply_label" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Heading" android:text="@string/apply_label"/>
+        <EditText android:id="@+id/applicant" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Field" android:inputType="textPersonName" android:hint="@string/applicant"/>
+        <EditText android:id="@+id/phone" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Field" android:inputType="phone" android:hint="@string/phone"/>
+        <EditText android:id="@+id/reason" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Field" android:inputType="textMultiLine|textCapSentences" android:hint="@string/reason"/>
+        <ProgressBar android:id="@+id/progress" android:layout_width="32dp" android:layout_height="32dp" android:visibility="gone" android:layout_gravity="center_horizontal"/>
+        <TextView android:id="@+id/state" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body" android:accessibilityLiveRegion="polite" android:padding="6dp"/>
+        <com.google.android.material.button.MaterialButton style="@style/AdoptPrimary" android:id="@+id/apply" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/apply"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

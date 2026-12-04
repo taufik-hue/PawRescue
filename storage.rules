@@ -1,0 +1,23 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signed() { return request.auth != null; }
+    function admin() {
+      return signed() && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    function image() { return request.resource.size > 0 && request.resource.size <= 5 * 1024 * 1024; }
+    match /reports/{owner}/{id}/{file} {
+      allow read: if signed();
+      allow create: if resource == null && signed() && request.auth.uid == owner && file.matches('[a-f0-9-]+[.]jpg')
+        && image() && request.resource.contentType == 'image/jpeg';
+      allow delete: if signed() && (request.auth.uid == owner || admin())
+        && (!firestore.exists(/databases/(default)/documents/reports/$(id))
+          || firestore.get(/databases/(default)/documents/reports/$(id)).data.imageUrl != 'reports/' + owner + '/' + id + '/' + file);
+    }
+    match /pets/{file} {
+      allow read: if signed();
+      allow create, update: if admin() && image() && request.resource.contentType.matches('image/(jpeg|png|webp)');
+      allow delete: if admin();
+    }
+  }
+}

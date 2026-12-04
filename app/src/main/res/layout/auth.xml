@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="22dp" android:gravity="center_vertical">
+        <ImageView android:id="@+id/logo" android:layout_width="match_parent" android:layout_height="110dp" android:src="@drawable/rescue_logo" android:importantForAccessibility="no" android:scaleType="fitCenter"/>
+        <TextView android:id="@+id/brand" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Title" android:text="@string/brand" android:gravity="center" android:textColor="@color/brown" android:textSize="34sp"/>
+        <TextView android:id="@+id/subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Heading" android:text="@string/subtitle" android:layout_marginBottom="20dp" android:layout_marginTop="8dp" android:gravity="center"/>
+        <EditText android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Field" android:inputType="textPersonName" android:hint="@string/name"/>
+        <EditText android:id="@+id/email" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Field" android:inputType="textEmailAddress" android:hint="@string/email" android:drawableStart="@drawable/ic_mail" android:drawablePadding="10dp"/>
+        <EditText android:id="@+id/phone" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Field" android:inputType="phone" android:hint="@string/phone"/>
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/password_box" android:layout_width="match_parent" android:layout_height="wrap_content" app:boxBackgroundMode="outline" app:boxCornerRadiusTopStart="14dp" app:boxCornerRadiusTopEnd="14dp" app:boxCornerRadiusBottomStart="14dp" app:boxCornerRadiusBottomEnd="14dp" app:endIconMode="password_toggle" android:hint="@string/password">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/password" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:singleLine="true"/>
+        </com.google.android.material.textfield.TextInputLayout>
+        <EditText android:id="@+id/confirm" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Field" android:inputType="textPassword" android:hint="@string/confirm"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/submit" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/submit"/>
+        <ProgressBar android:id="@+id/progress" android:layout_width="32dp" android:layout_height="32dp" android:visibility="gone" android:layout_gravity="center_horizontal"/>
+        <TextView android:id="@+id/state" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body" android:accessibilityLiveRegion="polite" android:padding="6dp"/>
+        <TextView android:id="@+id/or_label" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body" android:text="@string/or_label" android:gravity="center"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/google" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/PawOutline" android:text="@string/google"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/switch_mode" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.Material3.Button.TextButton" android:textColor="@color/brown" android:text="@string/switch_mode"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

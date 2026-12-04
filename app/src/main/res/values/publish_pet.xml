@@ -1,0 +1,11 @@
+<resources>
+  <string name="pet_register">Daftarkan untuk Adopsi</string>
+  <string name="pet_publish">Terbitkan</string>
+  <string name="pet_published">Sudah terdaftar untuk adopsi</string>
+  <string name="pet_age">Perkiraan umur (contoh: 6 bulan)</string>
+  <string name="pet_name">Nama hewan</string>
+  <string name="pet_gender">Jenis kelamin</string>
+  <string name="pet_unknown">Belum diketahui</string>
+  <string name="pet_desc">Keterangan untuk calon pengadopsi</string>
+  <string name="pet_required">Lengkapi kolom ini.</string>
+</resources>

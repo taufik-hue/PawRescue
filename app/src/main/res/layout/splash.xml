@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:orientation="vertical" android:layout_weight="1" android:gravity="center">
+        <ImageView android:id="@+id/logo" android:layout_width="match_parent" android:layout_height="168dp" android:src="@drawable/rescue_logo" android:importantForAccessibility="no" android:scaleType="fitCenter"/>
+        <TextView android:id="@+id/brand" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Title" android:text="@string/brand" android:gravity="center" android:textColor="@color/brown" android:textSize="34sp"/>
+        <TextView android:id="@+id/motto" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body" android:text="@string/motto" android:gravity="center" android:textColor="@color/brown"/>
+    </LinearLayout>
+    <ImageView android:id="@+id/animals" android:layout_width="match_parent" android:layout_height="220dp" android:src="@drawable/splash_animals" android:importantForAccessibility="no" android:scaleType="centerCrop"/>
+</LinearLayout>

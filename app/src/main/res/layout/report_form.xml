@@ -1,0 +1,25 @@
+<?xml version="1.0" ?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <TextView android:id="@+id/intro_form" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body" android:text="@string/intro_form"/>
+        <ImageView android:id="@+id/photo" android:layout_width="match_parent" android:layout_height="200dp" android:src="@drawable/ic_paw" android:importantForAccessibility="no" android:background="@drawable/tint" android:scaleType="centerCrop" android:clipToOutline="true"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <com.google.android.material.button.MaterialButton android:id="@+id/camera" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/PawOutline" android:text="@string/camera" app:icon="@drawable/ic_camera" app:iconSize="16dp" app:iconPadding="4dp" android:paddingLeft="4dp" android:paddingRight="4dp" android:layout_weight="1"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/gallery" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/PawOutline" android:text="@string/gallery" app:icon="@drawable/ic_gallery" app:iconSize="16dp" app:iconPadding="4dp" android:paddingLeft="4dp" android:paddingRight="4dp" android:layout_weight="1"/>
+        </LinearLayout>
+        <EditText android:id="@+id/animal_name" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Field" android:inputType="textCapSentences" android:hint="@string/animal_name"/>
+        <TextView android:id="@+id/type_label" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Heading" android:text="@string/type_label"/>
+        <Spinner android:id="@+id/animal_type" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Field"/>
+        <TextView android:id="@+id/condition_label" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Heading" android:text="@string/condition_label"/>
+        <Spinner android:id="@+id/condition" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Field"/>
+        <EditText android:id="@+id/description" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Field" android:inputType="textMultiLine|textCapSentences" android:hint="@string/description" android:minLines="2"/>
+        <TextView android:id="@+id/location_label" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Heading" android:text="@string/location_label"/>
+        <TextView android:id="@+id/address" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/location" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/PawOutline" android:text="@string/location"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/choose" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/PawOutline" android:text="@string/choose"/>
+        <androidx.fragment.app.FragmentContainerView android:id="@+id/preview" android:layout_width="match_parent" android:layout_height="130dp" android:layout_marginBottom="8dp"/>
+        <ProgressBar android:id="@+id/progress" android:layout_width="32dp" android:layout_height="32dp" android:visibility="gone" android:layout_gravity="center_horizontal"/>
+        <TextView android:id="@+id/state" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body" android:accessibilityLiveRegion="polite" android:padding="6dp"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/send" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/send"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

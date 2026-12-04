@@ -1,0 +1,123 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function admin() {
+      return signed() && get(/databases/$(database)/documents/users/$(uid())).data.role == 'admin';
+    }
+    function sized(s,min,max) { return s is string && s.size() >= min && s.size() <= max; }
+    function phone(s) { return s is string && s.matches('[+]?[0-9]{8,15}'); }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    match /users/{id} {
+      allow get: if signed() && (uid() == id || admin());
+      allow list: if admin();
+      allow create: if signed() && uid() == id && request.resource.data.uid == id
+        && request.resource.data.keys().hasOnly(['uid','name','email','phone','photoUrl','role','createdAt'])
+        && request.resource.data.role == 'user' && request.resource.data.createdAt == request.time
+        && request.resource.data.email == request.auth.token.email && sized(request.resource.data.name,1,80)
+        && (request.resource.data.phone == '' || phone(request.resource.data.phone))
+        && sized(request.resource.data.photoUrl,0,2048);
+      allow update: if signed() && uid() == id && changed().hasOnly(['name','phone'])
+        && sized(request.resource.data.name,2,80) && phone(request.resource.data.phone);
+    }
+    match /reports/{id} {
+      function validFields(d) {
+        return sized(d.animalName,0,80) && d.animalType in ['Kucing','Anjing','Burung','Lainnya']
+          && d.condition in ['Terlantar','Luka','Sakit','Kritis'] && sized(d.description,5,1200)
+          && sized(d.address,1,500) && d.latitude is number && d.latitude >= -90 && d.latitude <= 90
+          && d.longitude is number && d.longitude >= -180 && d.longitude <= 180
+          && d.imageUrl is string && (d.imageUrl == 'report_photos/' + id || d.imageUrl.matches('reports/' + d.reporterId + '/' + id + '/[a-f0-9-]+[.]jpg'))
+          && d.updatedAt == request.time;
+      }
+      function event(e, min) {
+        return e.keys().hasOnly(['time','actor','note']) && e.time == request.time && e.actor == uid() && sized(e.note,min,500);
+      }
+      function forward(from,to) {
+        return (from == 'Menunggu' && to == 'Diverifikasi') || (from == 'Diverifikasi' && to == 'Diproses')
+          || (from == 'Diproses' && to == 'Selesai');
+      }
+      function ownerEdit() {
+        return uid() == resource.data.reporterId && resource.data.status == 'Menunggu'
+          && changed().hasOnly(['animalName','animalType','condition','description','address','latitude','longitude','imageUrl','updatedAt']);
+      }
+      function handle(d) {
+        return admin() && ((d.status != 'Selesai' && changed().hasOnly(['status','history','updatedAt']))
+          || (d.status == 'Selesai' && changed().hasOnly(['status','history','updatedAt','proofPath'])
+            && d.proofPath == 'care_photos/' + id
+            && getAfter(/databases/$(database)/documents/care_photos/$(id)).data.jpeg is bytes))
+          && forward(resource.data.status,d.status)
+          && d.history.diff(resource.data.history).affectedKeys().hasOnly([d.status]) && !(d.status in resource.data.history)
+          && event(d.history[d.status],2);
+      }
+      allow read: if signed();
+      allow create: if signed() && request.resource.data.keys().hasOnly(['reportId','reporterId','animalName','animalType','condition','description','imageUrl','address','latitude','longitude','status','createdAt','updatedAt','history'])
+        && request.resource.data.reportId == id && request.resource.data.reporterId == uid() && request.resource.data.status == 'Menunggu'
+        && request.resource.data.createdAt == request.time && validFields(request.resource.data)
+        && request.resource.data.history.keys().hasOnly(['Menunggu']) && event(request.resource.data.history.Menunggu,0);
+      allow update: if signed() && validFields(request.resource.data) && (ownerEdit() || handle(request.resource.data));
+      allow update: if admin() && resource.data.status == 'Selesai' && !('adoptionPetId' in resource.data)
+        && changed().hasOnly(['adoptionPetId']) && request.resource.data.adoptionPetId == id
+        && getAfter(/databases/$(database)/documents/adoption_pets/$(id)).data.sourceReportId == id;
+      allow delete: if signed() && ((uid() == resource.data.reporterId && resource.data.status == 'Menunggu') || admin());
+    }
+    match /care_photos/{id} {
+      function parent() { return /databases/$(database)/documents/reports/$(id); }
+      allow get: if signed() && exists(parent());
+      allow create: if admin() && get(parent()).data.status == 'Diproses'
+        && getAfter(parent()).data.status == 'Selesai'
+        && getAfter(parent()).data.proofPath == 'care_photos/' + id
+        && request.resource.data.keys().hasOnly(['jpeg'])
+        && request.resource.data.jpeg is bytes && request.resource.data.jpeg.size() > 0
+        && request.resource.data.jpeg.size() <= 204800;
+      allow delete: if admin() && !existsAfter(parent());
+    }
+    match /report_photos/{id} {
+      function reportPath() { return /databases/$(database)/documents/reports/$(id); }
+      function writable() {
+        let r = getAfter(reportPath()).data;
+        return r.reporterId == uid() && r.status == 'Menunggu' && r.imageUrl == 'report_photos/' + id;
+      }
+      allow get: if signed() && (exists(reportPath()) || exists(/databases/$(database)/documents/adoption_pets/$(id)));
+      allow create, update: if signed() && writable() && request.resource.data.keys().hasOnly(['jpeg'])
+        && request.resource.data.jpeg is bytes && request.resource.data.jpeg.size() > 0
+        && request.resource.data.jpeg.size() <= 204800;
+      allow delete: if signed() && !existsAfter(reportPath())
+        && (get(reportPath()).data.reporterId == uid() || admin());
+    }
+    match /adoption_pets/{id} {
+      allow read: if signed();
+      function fromReport(d) {
+        let r = getAfter(/databases/$(database)/documents/reports/$(id)).data;
+        return r.status == 'Selesai' && r.adoptionPetId == id && d.petId == id && d.sourceReportId == id
+          && d.imageUrl == r.imageUrl && d.animalType == r.animalType && sized(d.name,1,80)
+          && (r.animalName == '' || d.name == r.animalName) && sized(d.age,1,80)
+          && d.gender in ['Jantan','Betina','Belum diketahui'] && sized(d.description,1,1200)
+          && d.adoptionStatus == 'available' && d.createdAt == request.time && !('demo' in d);
+      }
+      allow create: if admin() && fromReport(request.resource.data);
+      allow update: if admin() && request.resource.data.petId == id && sized(request.resource.data.name,1,80)
+        && request.resource.data.adoptionStatus in ['available','adopted'];
+      allow delete: if admin();
+    }
+    match /adoption_requests/{id} {
+      function ownId() { return signed() && id.matches(uid() + '_.*'); }
+      allow get: if (signed() && ((resource == null && ownId()) || (resource != null && resource.data.userId == uid()))) || admin();
+      allow list: if signed() && (resource.data.userId == uid() || admin());
+      allow create: if signed() && get(/databases/$(database)/documents/users/$(uid())).data.role == 'user'
+        && request.resource.data.keys().hasOnly(['requestId','petId','petName','userId','applicantName','phone','reason','status','createdAt'])
+        && id == uid() + '_' + request.resource.data.petId && request.resource.data.requestId == id
+        && (!('petName' in request.resource.data) || request.resource.data.petName == get(/databases/$(database)/documents/adoption_pets/$(request.resource.data.petId)).data.name)
+        && request.resource.data.userId == uid() && phone(request.resource.data.phone)
+        && sized(request.resource.data.applicantName,2,80) && sized(request.resource.data.reason,5,1200)
+        && request.resource.data.status == 'Menunggu' && request.resource.data.createdAt == request.time
+        && get(/databases/$(database)/documents/adoption_pets/$(request.resource.data.petId)).data.adoptionStatus == 'available';
+      allow update: if admin() && resource.data.status == 'Menunggu' && changed().hasOnly(['status'])
+        && (request.resource.data.status == 'Ditolak' || (request.resource.data.status == 'Disetujui' && resource.data.userId != uid()
+          && get(/databases/$(database)/documents/users/$(resource.data.userId)).data.role == 'user'
+          && get(/databases/$(database)/documents/adoption_pets/$(resource.data.petId)).data.adoptionStatus == 'available'
+          && getAfter(/databases/$(database)/documents/adoption_pets/$(resource.data.petId)).data.adoptionStatus == 'adopted'
+          && getAfter(/databases/$(database)/documents/adoption_pets/$(resource.data.petId)).data.approvedRequest == id));
+    }
+  }
+}

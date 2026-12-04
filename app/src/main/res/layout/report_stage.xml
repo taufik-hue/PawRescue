@@ -1,0 +1,17 @@
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <ImageView android:id="@+id/photo" android:layout_width="match_parent" android:layout_height="180dp" android:scaleType="centerCrop" android:clipToOutline="true" android:background="@drawable/tint" android:importantForAccessibility="no" android:visibility="gone"/>
+        <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Title"/>
+        <TextView android:id="@+id/context_info" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body" android:paddingBottom="12dp"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/details" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/PawOutline" android:text="@string/stage_details"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/pet" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/PawOutline" android:text="@string/stage_pet"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/clinic" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/PawOutline" android:text="@string/stage_clinic"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/skip" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/PawOutline" android:text="@string/stage_skip"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/pick_proof" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/PawOutline" android:text="@string/pick_proof" android:visibility="gone"/>
+        <ImageView android:id="@+id/proof" android:layout_width="match_parent" android:layout_height="200dp" android:scaleType="fitCenter" android:visibility="gone" android:contentDescription="@string/proof_label"/>
+        <EditText android:id="@+id/note" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Field" android:inputType="textMultiLine|textCapSentences" android:maxLength="500"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/submit" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <ProgressBar android:id="@+id/progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"/>
+        <TextView android:id="@+id/state" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body" android:accessibilityLiveRegion="polite"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

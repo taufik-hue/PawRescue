@@ -1,0 +1,19 @@
+<resources>
+    <string name="stage_verify">Verifikasi Laporan</string>
+    <string name="stage_nearby">Cari Bantuan Terdekat</string>
+    <string name="stage_start">Mulai Penanganan</string>
+    <string name="stage_finish">Selesaikan Laporan</string>
+    <string name="stage_summary">Ringkasan Selesai</string>
+    <string name="stage_details">Lihat detail dan riwayat</string>
+    <string name="stage_pet">Cari Petshop di Google Maps</string>
+    <string name="stage_clinic">Cari Klinik Hewan di Google Maps</string>
+    <string name="stage_skip">Lanjut tanpa memilih tempat</string>
+    <string name="stage_contact">Catat tindak lanjut</string>
+    <string name="stage_note_verify">Hasil pemeriksaan laporan</string>
+    <string name="stage_note_start">Tindakan awal atau hasil pencarian</string>
+    <string name="stage_note_finish">Hasil akhir penanganan</string>
+    <string name="stage_search_hint">Cari dari lokasi penemuan. Jika hasil terlalu jauh, perluas area di Maps atau lanjutkan tanpa tempat.</string>
+    <string name="stage_changed">Laporan sudah berubah. Buka kembali dari dashboard.</string>
+    <string name="stage_no_maps">Aplikasi peta atau browser tidak tersedia. Kamu tetap bisa melanjutkan.</string>
+    <string name="stage_near">di dekat</string>
+</resources>

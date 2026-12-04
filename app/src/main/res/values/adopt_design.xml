@@ -1,0 +1,9 @@
+<resources>
+    <style name="AdoptPrimary" parent="PawButton">
+        <item name="backgroundTint">#AD480D</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+    <string name="adopt_detail">Lihat detail</string>
+    <string name="adopt_contact">%1$s · %2$s</string>
+    <string name="adopt_reason">Alasan mengadopsi</string>
+</resources>

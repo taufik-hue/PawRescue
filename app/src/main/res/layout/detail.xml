@@ -1,0 +1,20 @@
+<?xml version="1.0" ?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <ImageView android:id="@+id/photo" android:layout_width="match_parent" android:layout_height="200dp" android:src="@drawable/ic_paw" android:importantForAccessibility="no" android:background="@drawable/tint" android:scaleType="centerCrop" android:clipToOutline="true"/>
+        <TextView android:id="@+id/badge" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body"/>
+        <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Title"/>
+        <TextView android:id="@+id/facts" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body" android:lineSpacingExtra="5dp"/>
+        <TextView android:id="@+id/desc_label" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Heading" android:text="@string/desc_label"/>
+        <TextView android:id="@+id/description" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body"/>
+        <TextView android:id="@+id/proof_label" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Heading" android:text="@string/proof_label" android:visibility="gone"/>
+        <ImageView android:id="@+id/proof" android:layout_width="match_parent" android:layout_height="200dp" android:scaleType="fitCenter" android:visibility="gone" android:contentDescription="@string/proof_label"/>
+        <TextView android:id="@+id/timeline_label" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Heading" android:text="@string/timeline_label"/>
+        <LinearLayout android:id="@+id/timeline" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/edit" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/PawOutline" android:text="@string/edit"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/delete" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/PawOutline" android:text="@string/delete"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/publish" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pet_register" android:visibility="gone"/>
+        <ProgressBar android:id="@+id/progress" android:layout_width="32dp" android:layout_height="32dp" android:visibility="gone" android:layout_gravity="center_horizontal"/>
+        <TextView android:id="@+id/state" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body" android:accessibilityLiveRegion="polite" android:padding="6dp"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

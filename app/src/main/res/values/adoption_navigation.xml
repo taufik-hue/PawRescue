@@ -1,0 +1,4 @@
+<resources>
+    <string name="requests_for_pet">Lihat Pengajuan untuk %1$s</string>
+    <string name="empty_requests_for_pet">Belum ada pengajuan untuk %1$s.</string>
+</resources>

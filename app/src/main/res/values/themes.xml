@@ -1,0 +1,77 @@
+<?xml version="1.0" ?>
+<resources>
+    
+
+    <style name="Theme.PawRescue" parent="Theme.Material3.Light.NoActionBar">
+        
+
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/brown</item>
+        <item name="colorSurface">@color/cream</item>
+        <item name="android:windowBackground">@color/cream</item>
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:fontFamily">@font/poppins_regular</item>
+        <item name="fontFamily">@font/poppins_regular</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/cream</item>
+        <item name="android:navigationBarColor">@color/cream</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="materialButtonStyle">@style/PawButton</item>
+    </style>
+    
+
+    <style name="PawButton" parent="Widget.Material3.Button">
+        <item name="cornerRadius">14dp</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="fontFamily">@font/poppins_medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">3dp</item>
+        <item name="android:insetBottom">3dp</item>
+    </style>
+    
+
+    <style name="PawOutline" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">14dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/brown</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="fontFamily">@font/poppins_medium</item>
+    </style>
+    
+
+    <style name="Title">
+        <item name="android:fontFamily">@font/poppins_bold</item>
+        <item name="fontFamily">@font/poppins_bold</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">23sp</item>
+    </style>
+    
+
+    <style name="Heading">
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+    
+
+    <style name="Body">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/secondary</item>
+    </style>
+    
+
+    <style name="Field">
+        <item name="android:background">@drawable/field</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:minHeight">50dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+    </style>
+    
+
+</resources>

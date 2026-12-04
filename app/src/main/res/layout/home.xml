@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <TextView android:id="@+id/greeting" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/Title" android:layout_weight="1"/>
+            <ImageButton android:id="@+id/alerts" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_bell" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/notifications"/>
+        </LinearLayout>
+        <TextView android:id="@+id/intro" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body" android:text="@string/intro"/>
+        <LinearLayout android:id="@+id/hero" android:layout_width="match_parent" android:layout_height="104dp" android:background="@drawable/hero" android:padding="18dp" android:layout_marginTop="18dp" android:layout_marginBottom="18dp" android:gravity="center_vertical" android:focusable="true" android:clickable="true">
+            <ImageView android:id="@+id/paw" android:layout_width="42dp" android:layout_height="42dp" android:src="@drawable/ic_paw" android:importantForAccessibility="no" android:scaleType="fitCenter" app:tint="@color/white"/>
+            <TextView android:id="@+id/report_now" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/Heading" android:text="@string/report_now" android:layout_weight="1" android:paddingHorizontal="14dp" android:textColor="@color/white"/>
+            <ImageView android:id="@+id/arrow" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_arrow" android:importantForAccessibility="no" android:scaleType="fitCenter" app:tint="@color/white"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <TextView android:id="@+id/latest" android:layout_width="0dp" android:layout_height="wrap_content" style="@style/Heading" android:text="@string/latest" android:layout_weight="1"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/all" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/PawOutline" android:text="@string/all"/>
+        </LinearLayout>
+        <ProgressBar android:id="@+id/progress" android:layout_width="32dp" android:layout_height="32dp" android:visibility="gone" android:layout_gravity="center_horizontal"/>
+        <TextView android:id="@+id/state" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Body" android:accessibilityLiveRegion="polite" android:padding="6dp"/>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/items" android:layout_width="match_parent" android:layout_height="wrap_content" android:clipToPadding="false"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
